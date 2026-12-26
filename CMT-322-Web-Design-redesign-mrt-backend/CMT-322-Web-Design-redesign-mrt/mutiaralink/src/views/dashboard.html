@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff dashboard: MutiaraLink</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+<a class="skip" href="#main">Skip to content</a>
+<div class="util"><div class="wrap">
+<a class="btn btn-util" href="feedback.html">Report a problem</a>
+<span class="util-note">Penang LRT Mutiara Line: closures, detours and feedback</span>
+<span class="util-links" id="account"><a href="login.html">Sign in</a></span>
+</div></div>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg width="34" height="34" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2v22" stroke="#26449A" stroke-width="3"/><path d="M6 9h14M6 17h14" stroke="#26449A" stroke-width="1.5"/><circle cx="13" cy="13" r="4.2" fill="#FFFFFF" stroke="#19A88D" stroke-width="2.6"/></svg>MutiaraLink</a>
+<nav class="nav" aria-label="Main">
+<a href="index.html">Home</a>
+<a href="notices.html">Notices</a>
+<a href="map.html">Closure map</a>
+<a href="feedback.html">Report a problem</a>
+<a href="track.html">Track a ticket</a>
+</nav>
+</div></header>
+
+<main id="main">
+<div class="wrap page-head">
+<h1>Staff dashboard</h1>
+<p class="lead">Review tickets from the public and publish notices.</p>
+</div>
+
+<div class="wrap two-col dash" id="dash">
+<div class="col-main">
+<section aria-labelledby="tickets-h">
+<h2 id="tickets-h" class="headline">Tickets</h2>
+<div id="chips" class="chip-group dash-chips" role="group" aria-label="Show tickets by status"></div>
+<p id="tcount" class="meta tcount" aria-live="polite"></p>
+<div class="table-wrap">
+<table class="tickets">
+<thead><tr><th scope="col">Ticket</th><th scope="col">About</th><th scope="col">Part of route</th><th scope="col">Status</th><th scope="col">Assigned to</th><th scope="col">Sent</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</section>
+
+<section id="detail" class="panel block" aria-labelledby="d-title" tabindex="-1" hidden>
+<h2 id="d-title" class="headline"></h2>
+<dl id="d-facts" class="facts block-sm"></dl>
+<p><a id="d-photo" target="_blank" rel="noopener" hidden>View the photo</a></p>
+<h3>Replies</h3>
+<ul id="d-replies" class="rows replies"></ul>
+<div data-edit>
+<form id="update-form" class="stack block-sm">
+<div class="row">
+<div class="field"><label for="d-status">Status</label><select id="d-status"><option>Submitted</option><option>Under review</option><option>In progress</option><option>Resolved</option></select></div>
+<div class="field"><label for="d-assignee">Assigned to</label><select id="d-assignee"><option value="">Nobody</option></select></div>
+</div>
+<div><button type="submit" class="btn">Save changes</button></div>
+</form>
+<form id="reply-form" class="stack block-sm">
+<div class="field"><label for="d-message">Reply (the reporter can see this)</label><textarea id="d-message" maxlength="2000" required></textarea></div>
+<div><button type="submit" class="btn btn-secondary">Send reply</button></div>
+</form>
+<p class="error" id="d-error" role="alert" hidden></p>
+</div>
+</section>
+
+<section class="block" aria-labelledby="notices-h">
+<h2 id="notices-h" class="headline">Notices</h2>
+<div class="table-wrap"><table class="plain">
+<thead><tr><th scope="col">Title</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+<tbody id="notice-rows"></tbody>
+</table></div>
+</section>
+
+<section class="block" aria-labelledby="analytics-h">
+<h2 id="analytics-h" class="headline">Analytics</h2>
+<div id="summary" class="summary"></div>
+<div class="actions block-sm"><a class="btn" href="/api/reports/feedback.csv">Export CSV</a><a class="btn btn-secondary" href="/api/reports/feedback.pdf">Export PDF</a></div>
+</section>
+</div>
+
+<section class="col-side" aria-labelledby="notice-heading" data-edit>
+<h2 id="notice-heading" class="headline">Publish a notice</h2>
+<p class="panel published" id="published" role="status" hidden></p>
+<form id="notice-form" class="stack publish-form">
+<div class="field"><label for="n-title">Title</label><input id="n-title" name="title" type="text" maxlength="140" required placeholder="For example, lane closure on Jalan Tengah"></div>
+<div class="field"><label for="n-areaId">Part of the route</label><select id="n-areaId" name="areaId"></select></div>
+<div class="row">
+<div class="field field-half"><label for="n-type">Type</label><select id="n-type" name="type"><option>Road closure</option><option>Pedestrian access</option><option>Construction schedule</option><option>Business access</option><option>Public transport</option></select></div>
+<div class="field field-half"><label for="n-priority">Priority</label><select id="n-priority" name="priority"><option value="normal">Normal</option><option value="urgent">Urgent</option></select></div>
+</div>
+<div class="field"><label for="n-roads">Roads affected</label><input id="n-roads" name="roads" type="text" maxlength="200" required></div>
+<div class="row">
+<div class="field field-half"><label for="n-startDate">Start date</label><input id="n-startDate" name="startDate" type="date" required></div>
+<div class="field field-half"><label for="n-endDate">End date</label><input id="n-endDate" name="endDate" type="date" required></div>
+</div>
+<div class="field"><label for="n-hours">Times</label><input id="n-hours" name="hours" type="text" maxlength="80" placeholder="All day" required></div>
+<div class="field"><label for="n-summary">Short summary</label><textarea id="n-summary" name="summary" maxlength="240" required></textarea></div>
+<div class="field"><label for="n-details">What is changing</label><textarea id="n-details" name="details" maxlength="3000" required></textarea></div>
+<div class="field"><label for="n-action">What people should do</label><textarea id="n-action" name="action" maxlength="1500" required></textarea></div>
+<label class="check"><input type="checkbox" name="hasClosure"> This notice closes a road</label>
+<div id="closure-fields" class="stack" hidden>
+<div class="field"><label for="n-road">Closed road</label><input id="n-road" name="road" type="text" maxlength="120"></div>
+<div class="field"><label for="n-detourRoute">Detour</label><input id="n-detourRoute" name="detourRoute" type="text" maxlength="200"></div>
+<div class="field"><label for="n-accessInfo">Access during the closure</label><textarea id="n-accessInfo" name="accessInfo" maxlength="500"></textarea></div>
+<label class="check"><input type="checkbox" name="weekendsOnly"> Weekends only</label>
+</div>
+<p class="error" id="form-error" role="alert" hidden></p>
+<div class="actions"><button type="submit" id="publish" class="btn">Publish notice</button><button type="button" id="cancel-edit" class="btn btn-secondary" hidden>Cancel editing</button></div>
+</form>
+</section>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<span>MutiaraLink: roadworks, closures and feedback for the Mutiara Line</span>
+<nav aria-label="Footer"><a href="notices.html">Notices</a><a href="map.html">Closure map</a><a href="feedback.html">Report a problem</a><a href="track.html">Track a ticket</a></nav>
+</div></footer>
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

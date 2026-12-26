@@ -1,0 +1,17 @@
+# Render blueprint. It must sit at the top of your Git repository:
+# if mutiaralink is a subfolder there, move this file up and keep rootDir.
+services:
+  - type: web
+    name: mutiaralink
+    runtime: node
+    plan: free
+    rootDir: mutiaralink
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
