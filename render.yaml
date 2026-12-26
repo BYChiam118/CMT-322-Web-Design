@@ -1,5 +1,4 @@
-# Render blueprint. It must sit at the top of your Git repository:
-# if mutiaralink is a subfolder there, move this file up and keep rootDir.
+# Render blueprint. Stays at the top of the repository; rootDir points at the app.
 services:
   - type: web
     name: mutiaralink

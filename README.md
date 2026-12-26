@@ -35,3 +35,6 @@ A clickable demo of the Penang LRT Mutiara Line community information and feedba
 - `images/lrt-hoarding.jpg`: "LRT Mutiara Line (Under Construction)" by LEE 003, CC BY 4.0, https://commons.wikimedia.org/wiki/File:LRT_Mutiara_Line_(Under_Construction).jpg (resized)
 
 The visual style takes its palette and layout cues from the MRT Corp public website. MutiaraLink is a student prototype and is not connected to MRT Corp.
+
+## Backend
+The version with a server and database is in [`mutiaralink/`](mutiaralink/README.md). The pages above are the static prototype and do not need it.

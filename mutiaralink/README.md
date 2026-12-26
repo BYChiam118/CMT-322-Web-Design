@@ -58,7 +58,7 @@ Run the automated tests with `npm test`.
 ## Put it online (Render and Neon)
 1. Create a Neon database and copy its connection string.
 2. Fill the database from your computer: put `DATABASE_URL` and `SEED_PASSWORD` in `.env`, run `npm run seed`, then remove those two lines.
-3. Push this folder to GitHub. In Render, create a web service from it (see `render.yaml`) and set `DATABASE_URL`.
+3. Push this folder to GitHub. In Render, create a web service from it (see `render.yaml` at the top of the repository) and set `DATABASE_URL`.
 4. Open the site over `https://` and sign in.
 
 Render's free service sleeps when idle, so open the site a few minutes before the demo.
